@@ -10,25 +10,32 @@ public class GenerateEnnemys : MonoBehaviour
 
     public Transform[] destinationsPoints;
 
-    public float decalageMinimum = 0.5f; // décalage aléatoire minimum (secondes)
-    public float decalageMaximum = 3f; // décalage aléatoire maximum (secondes)
+    private float decalageMinimum = 0.5f; // décalage aléatoire minimum au démarrage (secondes)
+    private float decalageMaximum = 2f; // décalage aléatoire maximum au démarrage (secondes)
+
+    private float delaiSpawnMinimum = 1f; // délai minimum entre deux spawns (secondes)
+    private float delaiSpawnMaximum = 5f; // délai maximum entre deux spawns (secondes)
+
+    private float vitesseInitiale = 1.2f; // vitesse initiale des PNJ
+    private float vitesseMaximale = 10f; // vitesse maximale des PNJ
+    private float facteurProgressionVitesse = 0.0250f; // facteur de progression (courbe progressive)
 
     private float dernierSpawnTime = 0.0f; // temps réel du dernier spawn
-    private float dernierAjustementTime = 0.0f; // temps réel du dernier ajustement de délai
-    public float delaiActuel = 6f; // délai actuel qui diminue progressivement
-    private const float INTERVALLE_DIMINUTION = 40.0f; // diminue toutes les 40 secondes
-    private const float DECREMENTATION = 0.05f; // diminue de 0.05 seconde
-    private const float DELAI_MINIMUM = 0.1f; // délai minimum possible
+    private float tempsDebut = 0.0f; // temps réel de démarrage du spawner
+    private float delaiSpawnActuel = 0.0f; // délai actuel entre 2 spawns (variable)
 
     // Start is called before the first frame update
     void Start()
     {
         float tempsActuel = Time.realtimeSinceStartup;
+        tempsDebut = tempsActuel; // Enregistre le temps de démarrage
+
         // Génère un décalage aléatoire dans l'intervalle spécifié
         float decalageAleatoire = Random.Range(decalageMinimum, decalageMaximum);
+        // Génère le premier délai de spawn aléatoire
+        delaiSpawnActuel = Random.Range(delaiSpawnMinimum, delaiSpawnMaximum);
         // Applique le décalage : le premier spawn se fera après decalageAleatoire secondes
-        dernierSpawnTime = tempsActuel - (delaiActuel - decalageAleatoire);
-        dernierAjustementTime = tempsActuel;
+        dernierSpawnTime = tempsActuel - (delaiSpawnActuel - decalageAleatoire);
     }
 
     // Update is called once per frame
@@ -36,22 +43,25 @@ public class GenerateEnnemys : MonoBehaviour
     {
         float tempsActuel = Time.realtimeSinceStartup;
 
-        // Diminue le délai de 0.1 seconde toutes les 30 secondes (temps réel)
-        if (tempsActuel - dernierAjustementTime >= INTERVALLE_DIMINUTION)
-        {
-            delaiActuel = Mathf.Max(delaiActuel - DECREMENTATION, DELAI_MINIMUM);
-            dernierAjustementTime = tempsActuel;
-        }
+        // Calcule la vitesse actuelle avec une courbe progressive (logarithmique)
+        float tempsEcoule = tempsActuel - tempsDebut;
+        // Utilise une courbe logarithmique pour une progression lente mais progressive
+        float vitesseActuelle = Mathf.Min(
+            vitesseInitiale + Mathf.Log(tempsEcoule + 1) * facteurProgressionVitesse,
+            vitesseMaximale
+        );
 
         // Spawn si le délai actuel s'est écoulé (temps réel)
-        if (tempsActuel - dernierSpawnTime >= delaiActuel)
+        if (tempsActuel - dernierSpawnTime >= delaiSpawnActuel)
         {
-
             //on détermine une zombie aléatoire parmi les zombies disponibles
             int indexZombie = Random.Range(0, zombies.Length);
 
             //on instancie un ennemi à la position du spawner
             GameObject zombie = Instantiate(zombies[indexZombie], this.transform.position, this.transform.rotation);
+
+            //on définit la vitesse du zombie instancié (elle restera constante)
+            zombie.GetComponent<NavMeshMouvement>().SetSpeed(vitesseActuelle);
 
             //on détermine une destination aléatoire parmi les points de destination
             int indexDestination = Random.Range(0, destinationsPoints.Length);
@@ -59,6 +69,8 @@ public class GenerateEnnemys : MonoBehaviour
             //on donne la destination à l'ennemi pour qu'il se déplace vers elle
             zombie.GetComponent<NavMeshMouvement>().SetDestination(destinationsPoints[indexDestination].position);
 
+            // Génère un nouveau délai aléatoire pour le prochain spawn
+            delaiSpawnActuel = Random.Range(delaiSpawnMinimum, delaiSpawnMaximum);
             dernierSpawnTime = tempsActuel;
         }
     }

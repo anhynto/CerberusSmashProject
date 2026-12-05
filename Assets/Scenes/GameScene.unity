@@ -937,12 +937,12 @@ PrefabInstance:
     - target: {fileID: 6522331361425528333, guid: e78fe8f5e9b730c4ba5bb149efcd63fb,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.2
+      value: 5.4
       objectReference: {fileID: 0}
     - target: {fileID: 6522331361425528333, guid: e78fe8f5e9b730c4ba5bb149efcd63fb,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.16
+      value: -3.41
       objectReference: {fileID: 0}
     - target: {fileID: 6522331361425528333, guid: e78fe8f5e9b730c4ba5bb149efcd63fb,
         type: 3}
@@ -1198,6 +1198,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6723590968587333995, guid: 0edd9f623ccca5443aeddf82e3efae57,
+        type: 3}
+      propertyPath: vitesseInitiale
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6723590968587333995, guid: 0edd9f623ccca5443aeddf82e3efae57,
+        type: 3}
+      propertyPath: vitesseMaximale
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6723590968587333995, guid: 0edd9f623ccca5443aeddf82e3efae57,
         type: 3}

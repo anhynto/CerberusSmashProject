@@ -19,4 +19,10 @@ public class NavMeshMouvement : MonoBehaviour
         agent.destination = destination;
     }
 
+    //fonction public pour définir la vitesse du pnj
+    public void SetSpeed(float speed)
+    {
+        agent.speed = speed;
+    }
+
 }
