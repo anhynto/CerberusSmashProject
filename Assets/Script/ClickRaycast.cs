@@ -47,9 +47,6 @@ public class ClickRaycast : MonoBehaviour
                 // Sauvegarde le point d'impact pour les animations (converti en Vector3)
                 hitPoint = hit.point;
 
-                // Affiche un message de débogage
-                print("touché at: " + hitPoint);
-
                 // Ajoute un point au score
                 managerScript.ajoutPointScore();
 

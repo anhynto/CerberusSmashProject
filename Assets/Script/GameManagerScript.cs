@@ -17,7 +17,7 @@ public class GameManagerScript : MonoBehaviour
     void Start()
     {
         score = 0;
-        vie = 40;
+        vie = 10;
         scoreLabel.text = "Score : " + score;
         vieLabel.text = "Vies : " + vie;
     }

@@ -4,25 +4,19 @@ using UnityEngine.AI;
 public class NavMeshMouvement : MonoBehaviour
 {
 
-    private Transform targetPositionTransform;
-
     private NavMeshAgent agent;
 
     private void Awake()
     {
+        //on récupère l'agent du pnj
         agent = GetComponent<NavMeshAgent>();
+    }
 
-        // Récupérer la Transform du GameObject "Pentagram"
-        GameObject pentagram = GameObject.Find("Pentagram");
-        if (pentagram != null)
-        {
-            targetPositionTransform = pentagram.transform;
-            agent.destination = targetPositionTransform.position;
-        }
-        else
-        {
-            Debug.LogError("GameObject 'Pentagram' introuvable!");
-        }
+    //fonction public qui permet de définir la destination du pnj
+    public void SetDestination(Vector3 destination)
+    {
+        //on donne sa destination à l'agent pour qu'il se déplace vers elle
+        agent.destination = destination;
     }
 
 }
