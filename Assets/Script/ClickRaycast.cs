@@ -12,6 +12,8 @@ public class ClickRaycast : MonoBehaviour
     private GameObject manager;
     private GameManagerScript managerScript;
 
+    [SerializeField] private GameObject explosionPrefab;
+
     // Caméra utilisée pour convertir les positions souris
     public Camera cam;
 
@@ -50,6 +52,7 @@ public class ClickRaycast : MonoBehaviour
                 // Ajoute un point au score
                 managerScript.ajoutPointScore();
 
+                Instantiate(explosionPrefab, hitPoint, Quaternion.identity);
                 // Détruit l'objet cliqué
                 Destroy(hit.collider.gameObject);
             }
